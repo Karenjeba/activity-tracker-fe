@@ -196,3 +196,167 @@ export interface ProjectOverview {
   totalSprints: number;
   completedSprints: number;
 }
+
+export type ModuleStatus = "LOCKED" | "IN_PROGRESS" | "PASSED";
+export type QuestionType = "MCQ" | "SHORT_ANSWER";
+export type ChatRole = "USER" | "ASSISTANT";
+
+export interface CourseModuleSummary {
+  id: string;
+  title: string;
+  order: number;
+  status: ModuleStatus;
+  bestScore: number | null;
+}
+
+export interface CourseDetail {
+  id: string;
+  title: string;
+  modules: CourseModuleSummary[];
+}
+
+export interface CourseSummary {
+  id: string;
+  title: string;
+  team: string | null;
+}
+
+export interface Team {
+  id: string;
+  name: string;
+}
+
+export interface LessonSummary {
+  id: string;
+  moduleId: string;
+  title: string;
+  difficulty: string;
+}
+
+export interface QuizQuestionPublic {
+  question: string;
+  type: QuestionType;
+  options: string[];
+}
+
+export interface LessonDetail {
+  id: string;
+  moduleId: string;
+  title: string;
+  summary: string;
+  difficulty: string;
+}
+
+export interface ModuleQuiz {
+  moduleId: string;
+  moduleTitle: string;
+  quiz: QuizQuestionPublic[];
+}
+
+export interface QuizAnswer {
+  selectedIndex: number | null;
+  text: string | null;
+}
+
+export interface QuestionResult {
+  correct: boolean;
+  correctIndex: number;
+  explanation: string;
+  feedback: string | null;
+}
+
+export interface QuizResult {
+  score: number;
+  passed: boolean;
+  nextModuleUnlocked: boolean;
+  questionResults: QuestionResult[];
+}
+
+export interface ModuleProgress {
+  moduleId: string;
+  status: ModuleStatus;
+  bestScore: number;
+  attempts: number;
+}
+
+export interface UserProgress {
+  id: string;
+  userId: string;
+  courseId: string;
+  moduleProgress: ModuleProgress[];
+  lastActivityAt: string | null;
+}
+
+export interface ChatSession {
+  id: string;
+  userId: string;
+  startedAt: string;
+  lessonContextId: string | null;
+}
+
+export interface Citation {
+  sourceFileName: string;
+  heading: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  sessionId: string;
+  role: ChatRole;
+  text: string;
+  citations: Citation[];
+  createdAt: string;
+}
+
+export interface IngestionRunSummary {
+  jobId: string;
+  status: "QUEUED" | "RUNNING" | "COMPLETED" | "FAILED";
+  filesScanned: number;
+  filesSkipped: number;
+  chunksCreated: number;
+  lessonsGenerated: number;
+  modulesGenerated: number;
+  failures: string[];
+  startedAt: string | null;
+  finishedAt: string | null;
+}
+
+export interface OnboardingQuizQuestion {
+  question: string;
+  type: QuestionType;
+  options: string[];
+  correctIndex: number;
+  modelAnswer: string;
+  explanation: string;
+}
+
+export interface OnboardingModule {
+  id: string;
+  courseId: string;
+  title: string;
+  order: number;
+  quiz: OnboardingQuizQuestion[];
+  published: boolean;
+}
+
+export interface OnboardingLesson {
+  id: string;
+  moduleId: string;
+  title: string;
+  summary: string;
+  difficulty: string;
+}
+
+export interface ModuleReview {
+  module: OnboardingModule;
+  lessons: OnboardingLesson[];
+}
+
+export interface UploadedDocument {
+  filename: string;
+  contentType: string | null;
+  sizeBytes: number;
+  uploaderId: string | null;
+  uploaderRole: string | null;
+  uploadedAt: string;
+}

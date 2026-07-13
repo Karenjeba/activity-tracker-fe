@@ -14,6 +14,21 @@ import type {
   Project,
   Sprint,
   ProjectOverview,
+  CourseDetail,
+  CourseSummary,
+  Team,
+  LessonSummary,
+  LessonDetail,
+  ModuleQuiz,
+  QuizAnswer,
+  QuizResult,
+  UserProgress,
+  ChatSession,
+  ChatMessage,
+  IngestionRunSummary,
+  OnboardingModule,
+  ModuleReview,
+  UploadedDocument,
 } from "../types";
 
 const client = axios.create({
@@ -103,6 +118,84 @@ export const projectApi = {
   getSprints: (id: string) => client.get<Sprint[]>(`/projects/${id}/sprints`).then((r) => r.data),
   updateSprint: (id: string, sprint: Partial<Sprint>) =>
     client.put<Sprint>(`/sprints/${id}`, sprint).then((r) => r.data),
+};
+
+export const courseApi = {
+  list: (userId: string, team?: string) =>
+    client.get<CourseSummary[]>("/courses", { params: { userId, ...(team ? { team } : {}) } }).then((r) => r.data),
+  get: (courseId: string, userId: string) =>
+    client.get<CourseDetail>(`/courses/${courseId}`, { params: { userId } }).then((r) => r.data),
+};
+
+export const teamsApi = {
+  getAll: () => client.get<Team[]>("/teams").then((r) => r.data),
+};
+
+export const moduleApi = {
+  getLessons: (moduleId: string, userId: string) =>
+    client.get<LessonSummary[]>(`/modules/${moduleId}/lessons`, { params: { userId } }).then((r) => r.data),
+  getQuiz: (moduleId: string, userId: string) =>
+    client.get<ModuleQuiz>(`/modules/${moduleId}/quiz`, { params: { userId } }).then((r) => r.data),
+  submitQuiz: (moduleId: string, userId: string, answers: QuizAnswer[]) =>
+    client
+      .post<QuizResult>(`/modules/${moduleId}/quiz/submit`, { answers }, { params: { userId } })
+      .then((r) => r.data),
+};
+
+export const lessonApi = {
+  getById: (lessonId: string) => client.get<LessonDetail>(`/lessons/${lessonId}`).then((r) => r.data),
+};
+
+export const progressApi = {
+  get: (courseId: string, userId: string) =>
+    client.get<UserProgress>(`/progress/${courseId}`, { params: { userId } }).then((r) => r.data),
+};
+
+export const chatApi = {
+  startSession: (userId: string, lessonId?: string) =>
+    client
+      .post<ChatSession>("/chat/sessions", lessonId ? { lessonId } : null, { params: { userId } })
+      .then((r) => r.data),
+  sendMessage: (sessionId: string, text: string) =>
+    client.post<ChatMessage>(`/chat/sessions/${sessionId}/messages`, { text }).then((r) => r.data),
+  getMessages: (sessionId: string) =>
+    client.get<ChatMessage[]>(`/chat/sessions/${sessionId}/messages`).then((r) => r.data),
+};
+
+export const adminIngestionApi = {
+  run: (forceReingest = false, filenames?: string[], team?: string, courseTitle?: string) => {
+    const params = new URLSearchParams();
+    params.set("forceReingest", String(forceReingest));
+    (filenames ?? []).forEach((f) => params.append("filenames", f));
+    if (team) params.set("team", team);
+    if (courseTitle) params.set("courseTitle", courseTitle);
+    return client
+      .post<IngestionRunSummary>("/admin/ingestion/run", null, { params })
+      .then((r) => r.data);
+  },
+  getStatus: () => client.get<IngestionRunSummary>("/admin/ingestion/status").then((r) => r.data),
+};
+
+export const adminModuleReviewApi = {
+  getPendingReview: () => client.get<OnboardingModule[]>("/admin/modules/pending-review").then((r) => r.data),
+  getReview: (moduleId: string) =>
+    client.get<ModuleReview>(`/admin/modules/${moduleId}/review`).then((r) => r.data),
+  publish: (moduleId: string) => client.post<void>(`/admin/modules/${moduleId}/publish`).then((r) => r.data),
+};
+
+export const documentApi = {
+  upload: (files: File[], uploaderId: string, uploaderRole: string) => {
+    const formData = new FormData();
+    files.forEach((f) => formData.append("files", f));
+    return client
+      .post<UploadedDocument[]>("/admin/documents/upload", formData, { params: { uploaderId, uploaderRole } })
+      .then((r) => r.data);
+  },
+  list: () => client.get<UploadedDocument[]>("/admin/documents").then((r) => r.data),
+  delete: (filename: string) =>
+    client.delete<void>(`/admin/documents/${encodeURIComponent(filename)}`).then((r) => r.data),
+  contentUrl: (filename: string) =>
+    `${client.defaults.baseURL}/admin/documents/${encodeURIComponent(filename)}/content`,
 };
 
 export default client;

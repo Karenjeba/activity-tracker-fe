@@ -32,6 +32,8 @@ export default function Layout({ children }: { children: ReactNode }) {
               <NavLink to="/employees">👥 Employees</NavLink>
               <NavLink to="/timesheets">🗓 Timesheets</NavLink>
               <NavLink to="/project-tracker">📋 Project Tracker</NavLink>
+              <NavLink to="/knowledge-hub">📚 Knowledge Hub</NavLink>
+              <NavLink to="/create-course">🛠️ Create Course</NavLink>
             </>
           )}
           {role === "TECH_LEAD" && (
@@ -40,12 +42,15 @@ export default function Layout({ children }: { children: ReactNode }) {
               <NavLink to="/project-tracker">📋 Projects</NavLink>
               <NavLink to="/tl/timesheet">🗓 Team Timesheets</NavLink>
               <NavLink to="/tl/trainings">📚 Trainings</NavLink>
+              <NavLink to="/knowledge-hub">📚 Knowledge Hub</NavLink>
+              <NavLink to="/create-course">🛠️ Create Course</NavLink>
             </>
           )}
           {role === "EMPLOYEE" && (
             <>
               <NavLink to="/" end>🎓 My Trainings</NavLink>
               <NavLink to="/timesheet">🗓 My Timesheet</NavLink>
+              <NavLink to="/knowledge-hub">📚 Knowledge Hub</NavLink>
             </>
           )}
         </nav>
