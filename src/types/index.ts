@@ -245,6 +245,9 @@ export interface LessonDetail {
   title: string;
   summary: string;
   difficulty: string;
+  bulletPoints: string[];
+  sourceFileName: string | null;
+  driveViewLink: string | null;
 }
 
 export interface ModuleQuiz {
@@ -321,6 +324,13 @@ export interface IngestionRunSummary {
   finishedAt: string | null;
 }
 
+export interface ExtractedTemplateStyle {
+  titleSlideTitle: string | null;
+  titleSlideSubtitle: string | null;
+  slideCount: number;
+  styleInstruction: string;
+}
+
 export interface OnboardingQuizQuestion {
   question: string;
   type: QuestionType;
@@ -335,8 +345,41 @@ export interface OnboardingModule {
   courseId: string;
   title: string;
   order: number;
+  lessonIds: string[];
   quiz: OnboardingQuizQuestion[];
   published: boolean;
+}
+
+export type AuthoredCourseStatus = "DRAFT" | "PUBLISHED";
+
+export interface AuthoredCourse {
+  id: string;
+  title: string;
+  team: string | null;
+  createdBy: string | null;
+  status: AuthoredCourseStatus;
+  moduleCount: number;
+  publishedModuleCount: number;
+  lessonCount: number;
+  category: string | null;
+  difficulty: string | null;
+  description: string | null;
+  estimatedDurationMinutes: number | null;
+  tags: string[] | null;
+  thumbnailUrl: string | null;
+  teams: string[] | null;
+  scheduledPublishAt: string | null;
+}
+
+export interface CreateCourseRequest {
+  title: string;
+  team: string;
+  category?: string;
+  difficulty?: string;
+  description?: string;
+  estimatedDurationMinutes?: number;
+  tags?: string[];
+  thumbnailUrl?: string;
 }
 
 export interface OnboardingLesson {
@@ -345,6 +388,7 @@ export interface OnboardingLesson {
   title: string;
   summary: string;
   difficulty: string;
+  bulletPoints: string[];
 }
 
 export interface ModuleReview {

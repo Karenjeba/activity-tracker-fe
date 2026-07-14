@@ -33,7 +33,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               <NavLink to="/timesheets">🗓 Timesheets</NavLink>
               <NavLink to="/project-tracker">📋 Project Tracker</NavLink>
               <NavLink to="/knowledge-hub">📚 Knowledge Hub</NavLink>
-              <NavLink to="/create-course">🛠️ Create Course</NavLink>
+              <NavLink to="/create-course">🛠️ Create Courses</NavLink>
             </>
           )}
           {role === "TECH_LEAD" && (
@@ -43,7 +43,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               <NavLink to="/tl/timesheet">🗓 Team Timesheets</NavLink>
               <NavLink to="/tl/trainings">📚 Trainings</NavLink>
               <NavLink to="/knowledge-hub">📚 Knowledge Hub</NavLink>
-              <NavLink to="/create-course">🛠️ Create Course</NavLink>
+              <NavLink to="/create-course">🛠️ Create Courses</NavLink>
             </>
           )}
           {role === "EMPLOYEE" && (

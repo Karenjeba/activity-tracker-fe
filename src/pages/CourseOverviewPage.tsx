@@ -34,7 +34,7 @@ export default function CourseOverviewPage() {
     <div>
       <div className="page-header">
         <p className="page-subtitle">
-          <Link className="link-action" to={`/knowledge-hub/${teamId}`}>← Back to courses</Link>
+          <Link className="link-action" to={`/knowledge-hub/library/${teamId}`}>← Back to courses</Link>
         </p>
         <h2>{course?.title ?? "Course"}</h2>
         <p className="page-subtitle">Complete each module to unlock the next.</p>

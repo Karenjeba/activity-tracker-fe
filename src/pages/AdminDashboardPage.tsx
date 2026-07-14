@@ -80,6 +80,19 @@ export default function AdminDashboardPage() {
         <p className="page-subtitle">Overview of all employees, training progress, and assessment feedback</p>
       </div>
 
+      <div className="grid grid-2" style={{ marginBottom: "16px" }}>
+        <div className="stat-clickable card stat" onClick={() => navigate("/knowledge-hub")} style={{ cursor: "pointer" }}>
+          <div className="value">📚</div>
+          <div className="label">Knowledge Hub</div>
+          <div className="stat-link">Home · My Learning · Library →</div>
+        </div>
+        <div className="stat-clickable card stat" onClick={() => navigate("/create-course")} style={{ cursor: "pointer" }}>
+          <div className="value">🛠️</div>
+          <div className="label">Create Courses</div>
+          <div className="stat-link">My Courses · Drafts · Create New →</div>
+        </div>
+      </div>
+
       <div className="card grid grid-4">
         <div className="stat">
           <div className="value">{stats.total}</div>

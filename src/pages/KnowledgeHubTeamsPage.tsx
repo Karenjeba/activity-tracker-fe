@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { teamsApi } from "../api/client";
+import KnowledgeHubTabs from "../components/KnowledgeHubTabs";
 
 export default function KnowledgeHubTeamsPage() {
   const { employee } = useAuth();
@@ -19,9 +20,11 @@ export default function KnowledgeHubTeamsPage() {
   return (
     <div>
       <div className="page-header">
-        <h2>Knowledge Hub</h2>
+        <h2>Library</h2>
         <p className="page-subtitle">Select a team to browse its courses.</p>
       </div>
+
+      <KnowledgeHubTabs />
 
       {isLoading && <p>Loading...</p>}
 
@@ -44,7 +47,7 @@ export default function KnowledgeHubTeamsPage() {
           );
 
           return accessible ? (
-            <Link key={team.id} className="pt-project-card" to={`/knowledge-hub/${team.id}`}>
+            <Link key={team.id} className="pt-project-card" to={`/knowledge-hub/library/${team.id}`}>
               {cardBody}
             </Link>
           ) : (

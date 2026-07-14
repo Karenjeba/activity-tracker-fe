@@ -27,8 +27,12 @@ import type {
   ChatMessage,
   IngestionRunSummary,
   OnboardingModule,
+  OnboardingQuizQuestion,
   ModuleReview,
   UploadedDocument,
+  AuthoredCourse,
+  CreateCourseRequest,
+  ExtractedTemplateStyle,
 } from "../types";
 
 const client = axios.create({
@@ -149,6 +153,8 @@ export const lessonApi = {
 export const progressApi = {
   get: (courseId: string, userId: string) =>
     client.get<UserProgress>(`/progress/${courseId}`, { params: { userId } }).then((r) => r.data),
+  listForUser: (userId: string) =>
+    client.get<UserProgress[]>("/progress", { params: { userId } }).then((r) => r.data),
 };
 
 export const chatApi = {
@@ -163,17 +169,57 @@ export const chatApi = {
 };
 
 export const adminIngestionApi = {
-  run: (forceReingest = false, filenames?: string[], team?: string, courseTitle?: string) => {
+  run: (
+    forceReingest = false,
+    filenames?: string[],
+    team?: string,
+    courseTitle?: string,
+    createdBy?: string,
+    styleInstruction?: string
+  ) => {
     const params = new URLSearchParams();
     params.set("forceReingest", String(forceReingest));
     (filenames ?? []).forEach((f) => params.append("filenames", f));
     if (team) params.set("team", team);
     if (courseTitle) params.set("courseTitle", courseTitle);
+    if (createdBy) params.set("createdBy", createdBy);
+    if (styleInstruction) params.set("styleInstruction", styleInstruction);
     return client
       .post<IngestionRunSummary>("/admin/ingestion/run", null, { params })
       .then((r) => r.data);
   },
   getStatus: () => client.get<IngestionRunSummary>("/admin/ingestion/status").then((r) => r.data),
+  extractTemplateStyle: (filename: string) =>
+    client
+      .get<ExtractedTemplateStyle>("/admin/ingestion/template-style", { params: { filename } })
+      .then((r) => r.data),
+};
+
+export const adminCourseApi = {
+  list: (createdBy?: string) =>
+    client
+      .get<AuthoredCourse[]>("/admin/courses", { params: createdBy ? { createdBy } : undefined })
+      .then((r) => r.data),
+  create: (request: CreateCourseRequest, createdBy?: string) =>
+    client
+      .post<AuthoredCourse>("/admin/courses", request, { params: createdBy ? { createdBy } : undefined })
+      .then((r) => r.data),
+  getModules: (courseId: string) =>
+    client.get<OnboardingModule[]>(`/admin/courses/${courseId}/modules`).then((r) => r.data),
+  reorderModules: (courseId: string, moduleIds: string[]) =>
+    client.put<void>(`/admin/courses/${courseId}/module-order`, moduleIds).then((r) => r.data),
+  publishCourse: (courseId: string) =>
+    client.post<void>(`/admin/courses/${courseId}/publish`).then((r) => r.data),
+  assignTeams: (courseId: string, teams: string[]) =>
+    client.put<AuthoredCourse>(`/admin/courses/${courseId}/teams`, teams).then((r) => r.data),
+  schedulePublish: (courseId: string, publishAt: string) =>
+    client
+      .post<AuthoredCourse>(`/admin/courses/${courseId}/schedule-publish`, { publishAt })
+      .then((r) => r.data),
+  cancelScheduledPublish: (courseId: string) =>
+    client.delete<AuthoredCourse>(`/admin/courses/${courseId}/schedule-publish`).then((r) => r.data),
+  delete: (courseId: string, force = false) =>
+    client.delete<void>(`/admin/courses/${courseId}`, { params: { force } }).then((r) => r.data),
 };
 
 export const adminModuleReviewApi = {
@@ -181,6 +227,24 @@ export const adminModuleReviewApi = {
   getReview: (moduleId: string) =>
     client.get<ModuleReview>(`/admin/modules/${moduleId}/review`).then((r) => r.data),
   publish: (moduleId: string) => client.post<void>(`/admin/modules/${moduleId}/publish`).then((r) => r.data),
+  rename: (moduleId: string, title: string) =>
+    client.put<void>(`/admin/modules/${moduleId}`, { title }).then((r) => r.data),
+  updateQuiz: (moduleId: string, quiz: OnboardingQuizQuestion[]) =>
+    client.put<void>(`/admin/modules/${moduleId}/quiz`, quiz).then((r) => r.data),
+  updateLesson: (
+    lessonId: string,
+    patch: { title: string; summary: string; difficulty: string; bulletPoints: string[] }
+  ) => client.put<void>(`/admin/lessons/${lessonId}`, patch).then((r) => r.data),
+  reorderLessons: (moduleId: string, lessonIds: string[]) =>
+    client.put<void>(`/admin/modules/${moduleId}/lesson-order`, lessonIds).then((r) => r.data),
+  regenerateLesson: (lessonId: string, instruction?: string) =>
+    client
+      .post<void>(`/admin/lessons/${lessonId}/regenerate`, instruction ? { instruction } : {})
+      .then((r) => r.data),
+  regenerateQuizQuestion: (moduleId: string, questionIndex: number, instruction?: string) =>
+    client
+      .post<void>(`/admin/modules/${moduleId}/quiz/${questionIndex}/regenerate`, instruction ? { instruction } : {})
+      .then((r) => r.data),
 };
 
 export const documentApi = {

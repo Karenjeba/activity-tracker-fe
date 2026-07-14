@@ -15,13 +15,46 @@ import TechLeadDashboardPage from "./pages/TechLeadDashboardPage";
 import TechLeadTimesheetPage from "./pages/TechLeadTimesheetPage";
 import ProjectTrackerPage from "./pages/ProjectTrackerPage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
+import KnowledgeHubHomePage from "./pages/KnowledgeHubHomePage";
+import MyLearningPage from "./pages/MyLearningPage";
 import KnowledgeHubTeamsPage from "./pages/KnowledgeHubTeamsPage";
 import KnowledgeHubCatalogPage from "./pages/KnowledgeHubCatalogPage";
 import CourseOverviewPage from "./pages/CourseOverviewPage";
 import LessonViewPage from "./pages/LessonViewPage";
 import QuizPage from "./pages/QuizPage";
-import CreateCoursePage from "./pages/CreateCoursePage";
+import MyCoursesPage from "./pages/MyCoursesPage";
+import CourseDraftsPage from "./pages/CourseDraftsPage";
+import CourseDraftDetailPage from "./pages/CourseDraftDetailPage";
+import CoursePreviewPage from "./pages/CoursePreviewPage";
+import CreateNewCoursePage from "./pages/CreateNewCoursePage";
 import Layout from "./components/Layout";
+
+function knowledgeHubRoutes() {
+  return (
+    <>
+      <Route path="/knowledge-hub" element={<KnowledgeHubHomePage />} />
+      <Route path="/knowledge-hub/my-learning" element={<MyLearningPage />} />
+      <Route path="/knowledge-hub/library" element={<KnowledgeHubTeamsPage />} />
+      <Route path="/knowledge-hub/library/:teamId" element={<KnowledgeHubCatalogPage />} />
+      <Route path="/knowledge-hub/library/:teamId/courses/:courseId" element={<CourseOverviewPage />} />
+      <Route path="/knowledge-hub/lesson/:lessonId" element={<LessonViewPage />} />
+      <Route path="/knowledge-hub/quiz/:moduleId" element={<QuizPage />} />
+    </>
+  );
+}
+
+function createCourseRoutes() {
+  return (
+    <>
+      <Route path="/create-course" element={<MyCoursesPage />} />
+      <Route path="/create-course/drafts" element={<CourseDraftsPage />} />
+      <Route path="/create-course/drafts/:courseId" element={<CourseDraftDetailPage />} />
+      <Route path="/create-course/drafts/:courseId/preview" element={<CoursePreviewPage />} />
+      <Route path="/create-course/new" element={<CreateNewCoursePage />} />
+      <Route path="/create-course/new/:courseId" element={<CreateNewCoursePage />} />
+    </>
+  );
+}
 
 function AppRoutes() {
   const { role } = useAuth();
@@ -47,12 +80,8 @@ function AppRoutes() {
             <Route path="/timesheets" element={<AdminTimesheetPage />} />
             <Route path="/project-tracker" element={<ProjectTrackerPage />} />
             <Route path="/project-tracker/:projectId" element={<ProjectDetailPage />} />
-            <Route path="/knowledge-hub" element={<KnowledgeHubTeamsPage />} />
-            <Route path="/knowledge-hub/:teamId" element={<KnowledgeHubCatalogPage />} />
-            <Route path="/knowledge-hub/:teamId/courses/:courseId" element={<CourseOverviewPage />} />
-            <Route path="/knowledge-hub/lesson/:lessonId" element={<LessonViewPage />} />
-            <Route path="/knowledge-hub/quiz/:moduleId" element={<QuizPage />} />
-            <Route path="/create-course" element={<CreateCoursePage />} />
+            {knowledgeHubRoutes()}
+            {createCourseRoutes()}
           </>
         )}
         {role === "TECH_LEAD" && (
@@ -62,12 +91,8 @@ function AppRoutes() {
             <Route path="/tl/trainings" element={<TrainingCatalogPage />} />
             <Route path="/project-tracker" element={<ProjectTrackerPage />} />
             <Route path="/project-tracker/:projectId" element={<ProjectDetailPage />} />
-            <Route path="/knowledge-hub" element={<KnowledgeHubTeamsPage />} />
-            <Route path="/knowledge-hub/:teamId" element={<KnowledgeHubCatalogPage />} />
-            <Route path="/knowledge-hub/:teamId/courses/:courseId" element={<CourseOverviewPage />} />
-            <Route path="/knowledge-hub/lesson/:lessonId" element={<LessonViewPage />} />
-            <Route path="/knowledge-hub/quiz/:moduleId" element={<QuizPage />} />
-            <Route path="/create-course" element={<CreateCoursePage />} />
+            {knowledgeHubRoutes()}
+            {createCourseRoutes()}
           </>
         )}
         {role === "EMPLOYEE" && (
@@ -76,11 +101,7 @@ function AppRoutes() {
             <Route path="/enrollments/:enrollmentId/hot-assessment" element={<HotAssessmentFormPage />} />
             <Route path="/enrollments/:enrollmentId/cold-assessment" element={<ColdAssessmentFormPage />} />
             <Route path="/timesheet" element={<TimesheetPage />} />
-            <Route path="/knowledge-hub" element={<KnowledgeHubTeamsPage />} />
-            <Route path="/knowledge-hub/:teamId" element={<KnowledgeHubCatalogPage />} />
-            <Route path="/knowledge-hub/:teamId/courses/:courseId" element={<CourseOverviewPage />} />
-            <Route path="/knowledge-hub/lesson/:lessonId" element={<LessonViewPage />} />
-            <Route path="/knowledge-hub/quiz/:moduleId" element={<QuizPage />} />
+            {knowledgeHubRoutes()}
           </>
         )}
         <Route path="*" element={<Navigate to="/" replace />} />

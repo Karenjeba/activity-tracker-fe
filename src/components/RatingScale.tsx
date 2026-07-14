@@ -1,20 +1,20 @@
-import { Controller, type Control } from "react-hook-form";
+import { Controller, type Control, type FieldValues, type Path } from "react-hook-form";
 
-interface RatingScaleProps {
-  name: string;
-  control: Control<any>;
+interface RatingScaleProps<T extends FieldValues> {
+  name: Path<T>;
+  control: Control<T>;
   label: string;
   allowNotApplicable?: boolean;
-  notApplicableFieldName?: string;
+  notApplicableFieldName?: Path<T>;
 }
 
-export default function RatingScale({
+export default function RatingScale<T extends FieldValues>({
   name,
   control,
   label,
   allowNotApplicable,
   notApplicableFieldName,
-}: RatingScaleProps) {
+}: RatingScaleProps<T>) {
   return (
     <div className="form-group">
       <label>{label}</label>

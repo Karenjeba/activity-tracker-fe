@@ -30,6 +30,19 @@ export default function EmployeeDashboardPage() {
         <p className="page-subtitle">Welcome back, {employee?.name}</p>
       </div>
 
+      <div className="grid grid-2" style={{ marginBottom: 16 }}>
+        <Link className="stat-clickable card stat" to="/knowledge-hub" style={{ textDecoration: "none" }}>
+          <div className="value">📚</div>
+          <div className="label">Knowledge Hub</div>
+          <div className="stat-link">Home · My Learning · Library →</div>
+        </Link>
+        <Link className="stat-clickable card stat" to="/knowledge-hub/my-learning" style={{ textDecoration: "none" }}>
+          <div className="value">🎯</div>
+          <div className="label">My Learning</div>
+          <div className="stat-link">Resume your courses →</div>
+        </Link>
+      </div>
+
       <div className="card grid grid-3">
         <div className="stat">
           <div className="value">{history?.length ?? 0}</div>

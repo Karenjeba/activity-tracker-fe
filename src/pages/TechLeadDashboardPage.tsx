@@ -43,6 +43,19 @@ export default function TechLeadDashboardPage() {
         </p>
       </div>
 
+      <div className="grid grid-2" style={{ marginBottom: 16 }}>
+        <div className="stat-clickable card stat" onClick={() => navigate("/knowledge-hub")} style={{ cursor: "pointer" }}>
+          <div className="value">📚</div>
+          <div className="label">Knowledge Hub</div>
+          <div className="stat-link">Home · My Learning · Library →</div>
+        </div>
+        <div className="stat-clickable card stat" onClick={() => navigate("/create-course")} style={{ cursor: "pointer" }}>
+          <div className="value">🛠️</div>
+          <div className="label">Create Courses</div>
+          <div className="stat-link">My Courses · Drafts · Create New →</div>
+        </div>
+      </div>
+
       {/* Stats */}
       <div className="card grid grid-4" style={{ marginBottom: 20 }}>
         <div className="stat stat-clickable" onClick={() => navigate("/project-tracker")}>
